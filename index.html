@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brivon · Selected Work — Photography Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+    <style>
+      :root {
+      --brivon-bg: #0e0f0e;
+      --brivon-surface: #151715;
+      --brivon-border: rgba(255, 255, 255, 0.1);
+      --brivon-accent: #d4ff33;
+      --brivon-text: #f3f4f2;
+      --brivon-muted: #9da39d;
+    }
+
+    body {
+      background-color: var(--brivon-bg);
+      color: var(--brivon-text);
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hero-glow {
+      background: radial-gradient(circle at 78% 15%,
+          rgba(211, 255, 51, 0.116) 0%,
+          rgba(14, 15, 14, 0) 55%);
+    }
+
+    .font-display {
+      font-family: "Anton", sans-serif;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .text-accent {
+      color: var(--brivon-accent) !important;
+    }
+
+    .bg-accent {
+      background-color: var(--brivon-accent) !important;
+      color: #0e0f0e !important;
+    }
+
+    .btn-accent {
+      background-color: var(--brivon-accent);
+      color: #0e0f0e;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      border: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-accent:hover {
+      background-color: #c2f020;
+      color: #0e0f0e;
+      transform: translateY(-1px);
+    }
+
+
+    .navbar {
+      background-color: rgba(14, 15, 14, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--brivon-border);
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      background-color: var(--brivon-accent);
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-mark-inner {
+      width: 10px;
+      height: 10px;
+      background-color: #0e0f0e;
+      border-radius: 2px;
+    }
+
+    .nav-link {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--brivon-muted) !important;
+      position: relative;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--brivon-text) !important;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0.5rem;
+      right: 0.5rem;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--brivon-accent);
+    }
+
+
+    .hero-title {
+      font-size: clamp(3.4rem, 7.2vw, 6.4rem);
+      line-height: 0.9;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--brivon-accent);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+
+    .hero-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--brivon-border);
+      background-color: var(--brivon-surface);
+      position: relative;
+      min-height: 460px;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-card-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 2;
+      background: rgba(14, 15, 14, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--brivon-border);
+      border-radius: 999px;
+      padding: 4px 14px 4px 4px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+    }
+
+
+    .filter-pill {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--brivon-border);
+      color: var(--brivon-muted);
+      background: transparent;
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background-color: var(--brivon-accent);
+      border-color: var(--brivon-accent);
+      color: #0e0f0e;
+      font-weight: 600;
+    }
+
+
+    .work-card {
+      background-color: var(--brivon-surface);
+      border: 1px solid var(--brivon-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+      height: 100%;
+    }
+
+    .work-card:hover {
+      border-color: rgba(212, 255, 51, 0.5);
+      transform: translateY(-4px);
+    }
+
+    .work-card img {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      object-fit: cover;
+    }
+
+
+    .case-study-box {
+      background-color: var(--brivon-surface);
+      border: 1px solid var(--brivon-border);
+      border-radius: 18px;
+    }
+
+
+    .archive-item {
+      border-bottom: 1px solid var(--brivon-border);
+      padding: 1rem 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .archive-item:hover {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .archive-no {
+      font-size: 0.78rem;
+      color: var(--brivon-accent);
+      font-family: monospace;
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brivon-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--brivon-border);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--brivon-muted);
+      text-decoration: none;
+    }
+   footer a:hover {
+      color: var(--brivon-accent);
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--brivon-accent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 10px;
+    }
+    </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-white fw-bold font-display fs-4" href="#">
+        <span class="brand-mark"><span class="brand-mark-inner"></span></span>
+        BRIVON
+      </a>
+
+      <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse"
+        data-bs-target="#brivonNav" aria-controls="brivonNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="brivonNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 my-3 my-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#">INDEX</a></li>
+          <li class="nav-item"><a class="nav-link href" href="#work">WORK</a></li>
+          <li class="nav-item"><a class="nav-link" href="#case-study">STUDIO</a></li>
+          <li class="nav-item"><a class="nav-link" href="#archive">SERVICES</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">CONTACT</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-accent rounded-pill px-4 py-2 ms-lg-4">
+          START A PROJECT &rarr;
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-glow py-5 py-lg-6">
+    <div class="container py-4">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-2 mb-4 section-kicker">
+            <span class="status-dot"></span>
+            <span>142 PROJECTS &middot; 2014&ndash;25</span>
+          </div>
+
+          <h1 class="font-display hero-title mb-4">
+            EVERY FRAME<br />
+            <span class="text-accent">WE KEPT,</span><br />
+            SORTED<br />
+            BY YEAR AND<br />
+            BRIEF.
+          </h1>
+
+          <p class="lead fs-6 text-secondary mb-4" style="max-width: 480px; line-height: 1.7;">
+            The full Brivon archive is not online &mdash; clients keep what is delivered.
+            What follows is a tight working selection: twelve featured projects, then a
+            paginated archive of every campaign we have shipped since the studio opened
+            in October 2014.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="#work" class="btn btn-outline-light rounded-pill px-4 py-2 btn-sm fw-semibold">
+              FEATURED &middot; 12
+            </a>
+            <a href="#archive" class="btn btn-outline-secondary rounded-pill px-4 py-2 btn-sm fw-semibold">
+              ARCHIVE &middot; 142
+            </a>
+          </div>
+
+          <div class="row g-3 pt-3 border-top border-secondary border-opacity-25 small text-secondary">
+            <div class="col-auto"><strong class="text-white">11</strong> &middot; cover stories, 2024</div>
+            <div class="col-auto"><strong class="text-white">06</strong> &middot; award-winning campaigns</div>
+            <div class="col-auto"><strong class="text-white">140K</strong> &middot; frames archived</div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="hero-card shadow-lg">
+            <div class="hero-card-badge d-flex align-items-center gap-2">
+              <span class="badge bg-accent rounded-pill px-2 py-1">EDITORIAL</span>
+              <span class="text-white fw-medium">ATRIUM &middot; 142</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=80"
+              alt="Editorial fashion portrait in dramatic architectural light" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="work" class="py-5">
+    <div class="container">
+      <div class="mb-4">
+        <div class="section-kicker mb-2">FEATURED</div>
+        <h2 class="font-display display-5 mb-2">TWELVE PROJECTS WORTH A SECOND LOOK.</h2>
+        <p class="text-secondary mb-4" style="max-width: 600px;">
+          Browse by discipline, or scroll through chronologically. Most projects shipped
+          between 2023 and 2025.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button class="filter-pill active">ALL &middot; 142</button>
+          <button class="filter-pill">EDITORIAL &middot; 38</button>
+          <button class="filter-pill">CAMPAIGN &middot; 41</button>
+          <button class="filter-pill">ARCHITECTURE &middot; 22</button>
+          <button class="filter-pill">FOOD &middot; 19</button>
+          <button class="filter-pill">PRODUCT &middot; 14</button>
+          <button class="filter-pill">PORTRAIT &middot; 8</button>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-2">
+        <div class="col-md-6 col-lg-4">
+          <div class="work-card">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80"
+              alt="Atrium SS25 Lookbook" />
+            <div class="p-3">
+              <div class="d-flex justify-content-between align-items-center mb-1 small">
+                <span class="text-accent fw-semibold">EDITORIAL</span>
+                <span class="text-secondary">NO. 142</span>
+              </div>
+              <h3 class="h6 fw-semibold mb-1">Atrium &middot; SS25 Lookbook</h3>
+              <p class="small text-secondary mb-0">36 frames &middot; 4 days &middot; Lisbon</p>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-4">
+          <div class="work-card">
+            <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80"
+              alt="Maison Stól Catalogue" />
+            <div class="p-3">
+              <div class="d-flex justify-content-between align-items-center mb-1 small">
+                <span class="text-accent fw-semibold">STILL</span>
+                <span class="text-secondary">NO. 139</span>
+              </div>
+              <h3 class="h6 fw-semibold mb-1">Maison Stól Catalogue</h3>
+              <p class="small text-secondary mb-0">18 frames &middot; Copenhagen</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="work-card">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+              alt="Kunsthaus Folder Yearbook" />
+            <div class="p-3">
+              <div class="d-flex justify-content-between align-items-center mb-1 small">
+                <span class="text-accent fw-semibold">ARCHITECTURE</span>
+                <span class="text-secondary">NO. 136</span>
+              </div>
+              <h3 class="h6 fw-semibold mb-1">Kunsthaus Folder Yearbook</h3>
+              <p class="small text-secondary mb-0">22 frames &middot; Zurich</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="work-card">
+            <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80"
+              alt="Salt & Ember Cookbook" />
+            <div class="p-3">
+              <div class="d-flex justify-content-between align-items-center mb-1 small">
+                <span class="text-accent fw-semibold">FOOD</span>
+                <span class="text-secondary">NO. 134</span>
+              </div>
+              <h3 class="h6 fw-semibold mb-1">Salt &amp; Ember Cookbook</h3>
+              <p class="small text-secondary mb-0">96 frames &middot; Andalusia</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="work-card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+              alt="Henning Vorstad Portrait" />
+            <div class="p-3">
+              <div class="d-flex justify-content-between align-items-center mb-1 small">
+                <span class="text-accent fw-semibold">PORTRAIT</span>
+                <span class="text-secondary">NO. 131</span>
+              </div>
+              <h3 class="h6 fw-semibold mb-1">Henning Vorstad for Type Quarterly</h3>
+              <p class="small text-secondary mb-0">Stockholm</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="work-card">
+            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80"
+              alt="Aldo & Marlow FW24 Product" />
+            <div class="p-3">
+              <div class="d-flex justify-content-between align-items-center mb-1 small">
+                <span class="text-accent fw-semibold">PRODUCT</span>
+                <span class="text-secondary">NO. 129</span>
+              </div>
+              <h3 class="h6 fw-semibold mb-1">Aldo &amp; Marlow FW24 Product</h3>
+              <p class="small text-secondary mb-0">28 frames</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="case-study" class="py-5">
+    <div class="container">
+      <div class="case-study-box p-4 p-lg-5">
+        <div class="section-kicker mb-2">CASE STUDY &middot; NO. 142</div>
+        <h2 class="font-display display-5 mb-3">ATRIUM SS25 &mdash; FOUR DAYS, FOUR MOODS, ONE LIGHT.</h2>
+        <p class="text-secondary mb-4" style="max-width: 780px;">
+          The Atrium SS25 lookbook ran over four days in Lisbon in late February 2025. The brief
+          asked for a single continuous lighting fingerprint across four very different locations:
+          a 17th-century monastery cloister, a working ceramics studio, a tile-clad municipal pool,
+          and the rooftop of the brand's flagship store.
+        </p>
+        <blockquote class="border-start border-3 border-success ps-3 mb-4"
+          style="border-color: var(--brivon-accent) !important;">
+          <p class="fw-semibold text-white mb-1">
+            &ldquo;THE BRIEF DID NOT SAY 'SOFT.' IT SAID 'HONEST.' WE BROUGHT A 4&times;6 SILK AND STOPPED USING
+            SOFTBOXES AFTER DAY ONE.&rdquo;
+          </p>
+          <footer class="small text-secondary">&mdash; MIRA HALDEN, LEAD</footer>
+        </blockquote>
+        <a href="#" class="btn btn-outline-light rounded-pill px-4 py-2 btn-sm">READ THE FULL CASE STUDY &rarr;</a>
+      </div>
+    </div>
+  </section>
+  <section id="archive" class="py-5">
+    <div class="container">
+      <div class="section-kicker mb-2">ARCHIVE &middot; 2023 &mdash; 25</div>
+      <h2 class="font-display display-5 mb-4">THE RECENT ARCHIVE.</h2>
+
+      <div class="archive-list">
+        <div class="archive-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div><span class="archive-no me-3">NO. 142</span><strong>Atrium</strong> &middot; SS25 Lookbook</div>
+          <div class="small text-secondary">Editorial &middot; Lisbon &middot; Feb 2025</div>
+        </div>
+        <div class="archive-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div><span class="archive-no me-3">NO. 141</span><strong>Vorbild Magazine</strong> &middot; Issue 11 Cover
+          </div>
+          <div class="small text-secondary">Editorial &middot; Brooklyn &middot; Jan 2025</div>
+        </div>
+        <div class="archive-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div><span class="archive-no me-3">NO. 140</span><strong>Hesse &amp; Co</strong> &middot; FW25 Catalogue</div>
+          <div class="small text-secondary">Campaign &middot; Berlin &middot; Jan 2025</div>
+        </div>
+        <div class="archive-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div><span class="archive-no me-3">NO. 139</span><strong>Maison Stól</strong> &middot; Furniture Catalogue
+          </div>
+          <div class="small text-secondary">Still &middot; Copenhagen &middot; Dec 2024</div>
+        </div>
+        <div class="archive-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div><span class="archive-no me-3">NO. 138</span><strong>Linnaea Skin</strong> &middot; Holiday Edition</div>
+          <div class="small text-secondary">Product &middot; Brooklyn &middot; Dec 2024</div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-4 small text-secondary">
+        <button class="btn btn-outline-secondary btn-sm rounded-pill px-3">&lsaquo; PREVIOUS</button>
+        <span>Page 01 / 12</span>
+        <button class="btn btn-outline-secondary btn-sm rounded-pill px-3">NEXT &rsaquo;</button>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="py-5 text-center border-top border-secondary border-opacity-25">
+    <div class="container py-4">
+      <div class="section-kicker mb-2">BOOKING &middot; 2026</div>
+      <h2 class="font-display display-5 mb-3">SEE SOMETHING YOU WOULD LIKE THE STUDIO TO MAKE NEXT?</h2>
+      <p class="text-secondary mx-auto mb-4" style="max-width: 560px;">
+        Tell us about the brief &mdash; moodboard, references, working dates, the audience.
+        We will get back the same week with availability and a first read on scope.
+      </p>
+      <div class="d-flex justify-content-center flex-wrap gap-3">
+        <a href="#" class="btn btn-accent rounded-pill px-4 py-2">START A PROJECT &rarr;</a>
+        <a href="#" class="btn btn-outline-light rounded-pill px-4 py-2">SEE RATES &amp; PROCESS</a>
+      </div>
+    </div>
+  </section>
+  <footer class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="font-display fs-4 text-white mb-2">BRIVON</div>
+          <p class="text-secondary small mb-2">
+            A small commercial photography studio between Brooklyn and Berlin.
+            Editorial, campaign, architecture, food, product.
+          </p>
+          <p class="text-secondary small mb-0">STUDIO &middot; 0900&ndash;1900 CET &middot; 0900&ndash;1800 EST</p>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-2">
+          <h6 class="text-white small text-uppercase mb-3">Studio</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Team</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Rates</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white small text-uppercase mb-3">Work</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="#work">Selected work</a></li>
+            <li><a href="#archive">Archive</a></li>
+            <li><a href="#">Editorial</a></li>
+            <li><a href="#">Architecture</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white small text-uppercase mb-3">Connect</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="#contact">Start a project</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="d-flex flex-wrap justify-content-between align-items-center pt-4 mt-4 border-top border-secondary border-opacity-25 small text-secondary">
+        <span>&copy; 2026 BRIVON STUDIO</span>
+        <div class="d-flex gap-3">
+          <a href="#">PRIVACY</a>
+          <a href="#">IMPRINT</a>
+          <a href="#">SITEMAP</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
